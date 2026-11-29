@@ -2,8 +2,8 @@
 -- SPDX-License-Identifier: Apache-2.0
 --
 -- ECP5 Evaluation Board "Benchy"
--- First FPGA bring-up for G6: proves toolchain + board work end-to-end.
--- Self-contained — no dependencies on the rest of the G6 codebase.
+-- First FPGA bring-up for the CoreTensor ECP5 flow: proves toolchain + board work end-to-end.
+-- Self-contained — no dependencies on any other CoreTensor RTL.
 
 library ieee;
 use ieee.std_logic_1164.all;
