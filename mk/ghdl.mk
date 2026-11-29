@@ -16,6 +16,7 @@ GHDL_SIM  ?= --ieee-asserts=disable-at-0
 # Simulation logs go under LOGDIR instead of a fixed /tmp path, so that
 # several checkouts can run tests at the same time.
 LOGDIR    ?= work/logs
+_ct_mklogdir := $(shell mkdir -p $(LOGDIR))
 
 work/%:
 	@mkdir -p $@ $(LOGDIR)
