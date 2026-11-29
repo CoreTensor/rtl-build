@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# SPIRIT MCU ECP5-5G Evaluation Board (LFE5UM5G-85F-EVN) pin constraints
+# Derived from ecp5_evn.lpf + SPI flash pin assignments from schematic
+
+# 12 MHz clock from FTDI FT2232H — JP2 must be shorted
+LOCATE COMP "clk_i" SITE "A10";
+IOBUF  PORT "clk_i" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk_i" 12.0 MHz;
+
+# LEDs — active-low, BANK 1 (LVCMOS25)
+LOCATE COMP "led_o[0]" SITE "A13";
+LOCATE COMP "led_o[1]" SITE "A12";
+LOCATE COMP "led_o[2]" SITE "B19";
+LOCATE COMP "led_o[3]" SITE "A18";
+LOCATE COMP "led_o[4]" SITE "B18";
+LOCATE COMP "led_o[5]" SITE "C17";
+LOCATE COMP "led_o[6]" SITE "A17";
+LOCATE COMP "led_o[7]" SITE "B17";
+
+IOBUF PORT "led_o[0]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[1]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[2]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[3]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[4]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[5]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[6]" IO_TYPE=LVCMOS25;
+IOBUF PORT "led_o[7]" IO_TYPE=LVCMOS25;
+
+# SPI flash (config flash, directly on CABGA381 balls)
+LOCATE COMP "spi_cs_n_o" SITE "R2";
+LOCATE COMP "spi_mosi_o" SITE "W2";
+LOCATE COMP "spi_miso_i" SITE "V2";
+LOCATE COMP "spi_wp_o"   SITE "Y2";
+LOCATE COMP "spi_hold_o" SITE "W1";
+
+IOBUF PORT "spi_cs_n_o" IO_TYPE=LVCMOS33;
+IOBUF PORT "spi_mosi_o" IO_TYPE=LVCMOS33;
+IOBUF PORT "spi_miso_i" IO_TYPE=LVCMOS33;
+IOBUF PORT "spi_wp_o"   IO_TYPE=LVCMOS33;
+IOBUF PORT "spi_hold_o" IO_TYPE=LVCMOS33;
+
+SYSCONFIG CONFIG_MODE=JTAG MASTER_SPI_PORT=DISABLE;

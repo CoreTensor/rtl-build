@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+top_module: benchy
+target:
+  family: ecp5
+  device: um5g-85k
+  package: CABGA381
+constraints:
+  - ecp5_evn.lpf
+seeds: 1
+pick: best_timing
+steps:
+  - synth
+  - pnr
+  - bitstream
+max_runtime: 30m
+max_memory: 8GB

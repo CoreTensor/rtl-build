@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+# Build state (GHDL workdirs, logs, board outputs)
+work/
+templates/core/work/
+*.cf
+*.ghw
+*.o
+*.elf
+__pycache__/
+.pytest_cache/
+
+# Board outputs when scripts are run in place
+boards/ecp5/*.bit
+boards/ecp5/*.config
+boards/ecp5/*.json
+boards/ecp5/*.bin
+boards/ecp5/*_pnr.log
+boards/ecp5/seed-*/
+boards/ecp5/*.tar.gz

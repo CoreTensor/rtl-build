@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 CoreTensor Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Only VHDL sources and constraints needed for synthesis
+*.bit
+*.config
+*.json
+*.bin
+*.elf
+*.o
+*.hex
+*.ld
+*.S
+*.sh
+*.py
+*.v
+*.md
+__pycache__/
+Dockerfile
+Makefile.inc
+hwbuild.yml
