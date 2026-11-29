@@ -134,6 +134,10 @@ semantic versioning: patch = fixes, minor = backwards-compatible additions
 (new boards, targets), major = breaking changes to variables, macros or
 targets consumers rely on. Consumers update their pin deliberately.
 
+## Roadmap
+
+Planned work: [ROADMAP.md](ROADMAP.md).
+
 ## License
 
 Copyright 2026 CoreTensor Inc.
