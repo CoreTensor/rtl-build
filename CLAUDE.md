@@ -23,10 +23,8 @@ vendor PLL wrappers in `boards/`).
   checkout when used as a submodule.
 - Every new file carries the SPDX header (copyright CoreTensor Inc.,
   license Apache-2.0):
-<!-- REUSE-IgnoreStart -->
   `SPDX-FileCopyrightText: 2026 CoreTensor Inc.` /
   `SPDX-License-Identifier: Apache-2.0`
-<!-- REUSE-IgnoreEnd -->
 
 ## Validation
 

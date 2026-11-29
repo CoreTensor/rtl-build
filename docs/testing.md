@@ -25,7 +25,12 @@ run directly by GHDL; VUnit is not used.
 ## Pass/fail
 
 - `GROUP_RULES` (`mk/group.mk`): a testbench passes when `ghdl -r` exits 0.
-  Use `assert ... severity failure` (or `std.env.stop(1)`) to fail.
+  `GHDL_SIM` includes `--assert-level=error`, so any assertion of severity
+  `error` or `failure` (or `std.env.stop(1)`) fails the testbench; use
+  `note`/`warning` for messages that are not failures.
+- A testbench that is known to fail goes on the core's skip list
+  (`tests/skip.mk`) with a pointer to its BUGS.md entry; the fix commit
+  removes both.
 - Some CPU flows (quartz, spirit, jg86 integration) also scan the simulation
   log in `work/logs/` for failure strings; see the core's `.mk` file.
 
