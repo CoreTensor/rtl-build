@@ -25,6 +25,21 @@ $(error Missing dependency checkout(s): $(_ct_missing).  Run 'make setup' to che
 endif
 endif
 
+# GHDL libraries remember the file each design unit came from, so switching a
+# dependency between the pinned submodule and an override directory would
+# make GHDL reject the "same unit defined in another file".  Record the
+# dependency directories in use and reset the GHDL library indexes
+# (work/*/*.cf) whenever they change.  FPGA outputs are left alone.
+_ct_deps_sig := $(foreach v,$(CT_DEPS),$(v)=$(abspath $($(v))))
+_ct_deps_old := $(shell cat work/.ct-deps 2>/dev/null)
+ifneq ($(strip $(_ct_deps_sig)),$(strip $(_ct_deps_old)))
+ifneq ($(wildcard work/*/*.cf),)
+$(info Dependency directories changed; resetting GHDL libraries in work/)
+_ct_reset := $(shell rm -f work/*/*.cf)
+endif
+_ct_stamp := $(shell mkdir -p work && echo '$(_ct_deps_sig)' > work/.ct-deps)
+endif
+
 .PHONY: setup doctor check-pins clean-work help
 
 setup:
